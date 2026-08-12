@@ -27,7 +27,24 @@ export const Media: CollectionConfig = {
     {
       name: 'alt',
       type: 'text',
-      //required: true,
+      required: true,
+      admin: {
+        description: 'Describe what a site visitor can see in this image.',
+      },
+    },
+    {
+      name: 'sourceDeclaration',
+      type: 'select',
+      required: true,
+      defaultValue: 'client-uploaded-cms-media',
+      options: [
+        { label: 'Nyukimali-supplied project image library', value: 'nyukimali-supplied-library' },
+        { label: 'Client-uploaded CMS media', value: 'client-uploaded-cms-media' },
+      ],
+      admin: {
+        description:
+          'Use only Nyukimali-supplied photographs or media uploaded by the client. Do not use generated images, synthetic edits, or stock substitutes.',
+      },
     },
     {
       name: 'caption',

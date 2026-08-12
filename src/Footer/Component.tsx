@@ -1,31 +1,33 @@
-import { getCachedGlobal } from '@/utilities/getGlobals'
+import { ArrowUpRight, Mail, MapPin, Phone } from 'lucide-react'
 import Link from 'next/link'
 import React from 'react'
 
-import { ThemeSelector } from '@/providers/Theme/ThemeSelector'
-import { CMSLink } from '@/components/Link'
-import { Logo } from '@/components/Logo/Logo'
+import { getSiteContent } from '@/site/getSiteContent'
 
 export async function Footer() {
-  const footerData = await getCachedGlobal('footer', 1)()
-
-  const navItems = footerData?.navItems || []
+  const site = await getSiteContent()
 
   return (
-    <footer className="mt-auto border-t border-border bg-black dark:bg-card text-white">
-      <div className="container py-8 gap-8 flex flex-col md:flex-row md:justify-between">
-        <Link className="flex items-center" href="/">
-          <Logo />
-        </Link>
-
-        <div className="flex flex-col-reverse items-start md:flex-row gap-4 md:items-center">
-          <ThemeSelector />
-          <nav className="flex flex-col md:flex-row gap-4">
-            {navItems.map(({ link }, i) => {
-              return <CMSLink className="text-white" key={i} {...link} />
-            })}
-          </nav>
+    <footer className="site-footer">
+      <div className="site-footer__top">
+        <div>
+          <Link aria-label="Nyukimali home" className="wordmark wordmark--light" href="/">
+            <span className="wordmark__mark" aria-hidden="true" />
+            <span>Nyukimali</span>
+          </Link>
+          <p className="site-footer__statement">
+            Honey, habitat and a slower way to experience Central Tanzania.
+          </p>
         </div>
+        <div className="footer-links">
+          <a href={`mailto:${site.contact.infoEmail}`}><Mail size={16} /> {site.contact.infoEmail}</a>
+          <a href={`tel:${site.contact.phone.replace(/\s/g, '')}`}><Phone size={16} /> {site.contact.phone}</a>
+          <Link href="/#location"><MapPin size={16} /> Doroto Village, Singida</Link>
+        </div>
+      </div>
+      <div className="site-footer__bottom">
+        <p>© {new Date().getFullYear()} Nyukimali Honey &amp; Apiaries.</p>
+        <Link href="/#enquire">Start an enquiry <ArrowUpRight size={15} /></Link>
       </div>
     </footer>
   )

@@ -180,6 +180,18 @@ Although Next.js includes a robust set of caching strategies out of the box, Pay
 
 To spin up this example locally, follow the [Quick Start](#quick-start). Then [Seed](#seed) the database with a few pages, posts, and projects.
 
+### Nyukimali local database
+
+Nyukimali uses PostgreSQL. For local development on the host, create a database named `nyukimali` and set `DATABASE_URL` to its connection string; the standard local value is `postgres://postgres:postgres@127.0.0.1:5432/nyukimali`.
+
+The included Compose setup starts PostgreSQL 16 and the application together:
+
+```bash
+docker compose up
+```
+
+Within Docker, the application connects to the `postgres` service. When running `pnpm dev` directly on the host, it connects to PostgreSQL on `127.0.0.1:5432`. Keep development and test databases separate from production.
+
 ### Working with Postgres
 
 Postgres and other SQL-based databases follow a strict schema for managing your data. In comparison to our MongoDB adapter, this means that there's a few extra steps to working with Postgres.
@@ -217,7 +229,7 @@ This command will check for any migrations that have not yet been run and try to
 Alternatively, you can use [Docker](https://www.docker.com) to spin up this template locally. To do so, follow these steps:
 
 1. Follow [steps 1 and 2 from above](#development), the docker-compose file will automatically use the `.env` file in your project root
-1. Next run `docker-compose up`
+1. Next run `docker compose up`
 1. Follow [steps 4 and 5 from above](#development) to login and create your first admin user
 
 That's it! The Docker instance will help you get up and running quickly while also standardizing the development environment across your teams.
