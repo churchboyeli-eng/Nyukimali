@@ -1,6 +1,7 @@
 # Keep the display deployment limited to the client photos referenced by the site.
 # The remaining supplied originals stay local until they are curated or moved to
 # client-managed CMS media storage.
+.env
 public/images/DSC02587.JPG
 public/images/DSC02589.JPG
 public/images/DSC02596.JPG
