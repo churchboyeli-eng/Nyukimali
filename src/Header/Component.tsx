@@ -11,12 +11,12 @@ export async function Header() {
           <span>Nyukimali</span>
         </Link>
         <nav aria-label="Primary navigation" className="site-nav">
-          <Link href="/#honey">Honey</Link>
-          <Link href="/#experiences">Experiences</Link>
-          <Link href="/#conservation">Conservation</Link>
-          <Link href="/#our-story">Our story</Link>
+          <Link href="/honey">Honey</Link>
+          <Link href="/experiences">Experiences</Link>
+          <Link href="/conservation">Conservation</Link>
+          <Link href="/our-story">Our story</Link>
         </nav>
-        <Link className="header-enquire" href="/#enquire">
+        <Link className="header-enquire" href="/contact">
           Enquire <ArrowUpRight size={16} />
         </Link>
       </div>

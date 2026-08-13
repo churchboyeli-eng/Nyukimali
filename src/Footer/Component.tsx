@@ -22,12 +22,12 @@ export async function Footer() {
         <div className="footer-links">
           <a href={`mailto:${site.contact.infoEmail}`}><Mail size={16} /> {site.contact.infoEmail}</a>
           <a href={`tel:${site.contact.phone.replace(/\s/g, '')}`}><Phone size={16} /> {site.contact.phone}</a>
-          <Link href="/#location"><MapPin size={16} /> Doroto Village, Singida</Link>
+          <Link href="/experiences"><MapPin size={16} /> Doroto Village, Singida</Link>
         </div>
       </div>
       <div className="site-footer__bottom">
         <p>© {new Date().getFullYear()} Nyukimali Honey &amp; Apiaries.</p>
-        <Link href="/#enquire">Start an enquiry <ArrowUpRight size={15} /></Link>
+        <Link href="/contact">Start an enquiry <ArrowUpRight size={15} /></Link>
       </div>
     </footer>
   )

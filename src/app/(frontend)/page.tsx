@@ -46,8 +46,8 @@ export default async function HomePage() {
           <h1>{site.hero.title}</h1>
           <p className="hero__lede">{site.hero.description}</p>
           <div className="hero__actions">
-            <a className="button button-honey" href="#honey">Discover our honey <ArrowRight size={18} /></a>
-            <a className="button button-ghost" href="#experiences">Plan a visit <ArrowUpRight size={18} /></a>
+            <Link className="button button-honey" href="/honey">Discover our honey <ArrowRight size={18} /></Link>
+            <Link className="button button-ghost" href="/experiences">Plan a visit <ArrowUpRight size={18} /></Link>
           </div>
         </div>
         <a aria-label="Scroll to the introduction" className="hero__scroll" href="#our-story"><ArrowDown size={19} /></a>
@@ -61,7 +61,7 @@ export default async function HomePage() {
           <p>
             Nyukimali Honey &amp; Apiaries is rooted in Doroto Village, Singida. We are building a natural honey enterprise that values its place: the bees, the thicket, the people who know the land, and everyone invited to experience it with care.
           </p>
-          <a className="text-link" href="#conservation">Why the habitat matters <ArrowRight size={16} /></a>
+          <Link className="text-link" href="/conservation">Why the habitat matters <ArrowRight size={16} /></Link>
         </div>
       </section>
 
@@ -99,7 +99,7 @@ export default async function HomePage() {
                 <p className="availability"><Check size={14} /> {product.availability}</p>
                 <h3>{product.name}</h3>
                 <p>{product.summary}</p>
-                <a className="text-link" href="#enquire">Ask about this honey <ArrowRight size={16} /></a>
+                <Link className="text-link" href="/honey">Ask about this honey <ArrowRight size={16} /></Link>
               </div>
             </article>
           ))}
@@ -148,7 +148,7 @@ export default async function HomePage() {
                 <h3>{experience.name}</h3>
                 <p>{experience.summary}</p>
               </div>
-              <a aria-label={`Enquire about ${experience.name}`} className="round-link" href="#enquire"><ArrowUpRight size={22} /></a>
+              <Link aria-label={`Learn about ${experience.name}`} className="round-link" href="/experiences"><ArrowUpRight size={22} /></Link>
             </article>
           ))}
         </div>
@@ -158,7 +158,7 @@ export default async function HomePage() {
         <div className="shell location-band__content">
           <MapPin size={22} />
           <p><strong>Doroto Village, Singida Region</strong><span>Detailed visitor directions are shared once your enquiry is confirmed.</span></p>
-          <a className="text-link text-link--light" href="#enquire">Plan your route <ArrowRight size={16} /></a>
+          <Link className="text-link text-link--light" href="/experiences">Plan your route <ArrowRight size={16} /></Link>
         </div>
       </section>
 
